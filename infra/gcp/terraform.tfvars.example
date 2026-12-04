@@ -1,0 +1,6 @@
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+
+# image_tag     = "v1.0.0"
+# max_instances = 3
+# min_instances = 1   # keep one warm to avoid spaCy cold starts

@@ -1,2 +1,7 @@
 __pycache__/
 venv/
+
+# Terraform
+**/*.tfstate
+**/*.tfstate.*
+**/.terraform/
