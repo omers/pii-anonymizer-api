@@ -1,0 +1,11 @@
+# Files excluded from `gcloud builds submit` uploads
+.git
+.gitignore
+.gcloudignore
+infra/
+venv/
+__pycache__/
+.pytest_cache/
+htmlcov/
+.coverage
+.env
