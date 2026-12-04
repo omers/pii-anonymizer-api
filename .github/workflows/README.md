@@ -35,15 +35,6 @@ This directory contains GitHub Actions workflows for the PII Anonymizer API proj
 | macOS | 3.11 |
 | Windows | 3.11 |
 
-### 2. Test Report & Coverage (`test-report.yml`)
-**Enhanced reporting workflow that runs after the main CI**
-
-#### Features:
-- **Detailed Test Reports**: Publishes comprehensive test results
-- **Coverage Comments**: Adds coverage reports to PR comments
-- **Performance Summaries**: Shows benchmark results
-- **Status Notifications**: Provides clear CI status summaries
-
 ## 🚀 What Runs When
 
 ### On Push to `main` or `develop`:
@@ -155,7 +146,6 @@ make format
 
 ### Modifying Coverage Thresholds:
 - Update `--cov-fail-under` in `pytest.ini`
-- Adjust thresholds in `test-report.yml`
 
 ### Adding New Python Versions:
 - Update matrix in `ci.yml`
