@@ -9,11 +9,11 @@ charset-normalizer==3.4.3
 click==8.4.2
 cloudpathlib==0.22.0
 confection==0.1.5
-cryptography==48.0.1
+cryptography==50.0.2
 cymem==2.0.11
 en_core_web_lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl#sha256=293e9547a655b25499198ab15a525b05b9407a75f10255e405e8c3854329ab63
 fastapi==0.136.1
-filelock==3.20.3
+filelock==4.3.2
 h11==0.16.0
 httpcore==1.0.9
 httptools==0.6.4
@@ -33,8 +33,8 @@ packaging==25.0
 phonenumbers==9.0.37
 pluggy==1.6.0
 preshed==3.0.10
-presidio_analyzer==2.2.364
-presidio_anonymizer==2.2.364
+presidio_analyzer==2.2.366
+presidio_anonymizer==2.2.366
 psutil==7.1.0
 pycparser==2.23
 pydantic==2.13.4
@@ -46,7 +46,7 @@ regex==2025.9.18
 requests==2.33.0
 requests-file==2.1.0
 rich==14.1.0
-setuptools==83.0.0
+setuptools==84.2.1
 shellingham==1.5.4
 smart_open==7.3.1
 sniffio==1.3.1
