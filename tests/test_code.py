@@ -388,6 +388,27 @@ class TestOperatorConfiguration:
             "<NAME> went to the market"
         )
 
+    @pytest.mark.parametrize(
+        "config, expected",
+        [
+            ({"replacement_text": ""}, " went to the market"),
+            ({"replacement_text": None}, "<ANONYMIZED> went to the market"),
+            ({}, "<ANONYMIZED> went to the market"),
+        ],
+    )
+    def test_replace_empty_text_differs_from_unset(self, config, expected):
+        """Empty replacement_text removes the entity; unset uses default."""
+        response = self._anonymize(
+            {
+                "text": "John Doe went to the market",
+                "config": {"strategy": "replace", **config},
+            }
+        )
+
+        assert response.status_code == 200
+        assert response.json()["anonymized_text"] == expected
+
+
 
 class TestConfigurationAndModels:
     """Test cases for configuration and data models"""

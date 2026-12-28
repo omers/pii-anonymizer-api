@@ -307,7 +307,7 @@ curl -X POST "http://localhost:8000/anonymize" \
   "config": {
     "strategy": "replace|redact|mask|hash|encrypt",
     "entities_to_anonymize": ["PERSON", "EMAIL_ADDRESS", "..."],
-    "replacement_text": "string (for replace strategy)",
+    "replacement_text": "string (for replace strategy, default: '<ANONYMIZED>'; an empty string removes the entity)",
     "mask_char": "single character (for mask strategy, default: '*')",
     "chars_to_mask": "integer >= 1 (for mask strategy, default: mask the whole entity)",
     "mask_from_end": "boolean (for mask strategy, mask the tail instead of the head, default: false)",
