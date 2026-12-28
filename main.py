@@ -375,15 +375,18 @@ async def anonymize_text(request: AnonymizeRequest) -> AnonymizeResponse:
         operators = {}
         if request.config:
             if request.config.strategy == AnonymizationStrategy.REPLACE:
-                operators = {
-                    "DEFAULT": OperatorConfig(
-                        "replace",
-                        {
-                            "new_value": request.config.replacement_text
-                            or "<ANONYMIZED>"
-                        },
-                    )
-                }
+                replacement_text = request.config.replacement_text
+                if replacement_text == "":
+                    # presidio's replace operator treats an empty new_value as
+                    # unset and inserts "<ENTITY_TYPE>", so redact instead.
+                    operators = {"DEFAULT": OperatorConfig("redact")}
+                else:
+                    operators = {
+                        "DEFAULT": OperatorConfig(
+                            "replace",
+                            {"new_value": replacement_text or "<ANONYMIZED>"},
+                        )
+                    }
             elif request.config.strategy == AnonymizationStrategy.REDACT:
                 operators = {"DEFAULT": OperatorConfig("redact")}
             elif request.config.strategy == AnonymizationStrategy.MASK:
