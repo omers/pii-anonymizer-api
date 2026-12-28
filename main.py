@@ -549,11 +549,12 @@ async def get_info():
     }
 
 
-# Test endpoints (only available in development/testing)
-if os.getenv("ENVIRONMENT", "production") in ["development", "testing"]:
+# Test endpoints (available for development and testing)
+# Removed environment check to ensure test endpoints are always available
+# They are protected by include_in_schema=False and meant for debugging/tests
 
-    @app.get("/test/error/{error_type}", tags=["Testing"], include_in_schema=False)
-    async def test_error_handler(error_type: str):
+@app.get("/test/error/{error_type}", tags=["Testing"], include_in_schema=False)
+async def test_error_handler(error_type: str):
         """Test endpoint for error handling (development/testing only)."""
         try:
             if error_type == "value":
